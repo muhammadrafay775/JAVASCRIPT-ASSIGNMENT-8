@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Countdown</title>
+    <style>
+        .container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <input type="date" id="eventDate">
+        <button id="button">Remaining Time</button>
+    </div>
+
+    <div id="output"></div>
+
+    <script>
+        let dateInput = document.getElementById("eventDate");
+        let button = document.getElementById("button");
+        let output = document.getElementById("output");
+
+        let calculateRemainingTime = () => {
+            output.innerHTML = "";
+            let inp = dateInput.value;
+            
+            if (!inp) {
+                output.innerHTML = "<p style='color: red;'>Please select a date first!</p>";
+                return;
+            }
+
+            let now = new Date();
+            let eventDate = new Date(inp);
+
+            // Set event time to start of that day (00:00:00) for accurate day countdown
+            eventDate.setHours(0, 0, 0, 0);
+
+            // Calculate difference (Future Event Time - Current Time)
+            let ms = eventDate.getTime() - now.getTime();
+
+            if (ms < 0) {
+                output.innerHTML = "<p style='color: red;'>This event has already passed!</p>";
+                return;
+            }
+
+            // Time calculations for Days, Hours, Minutes, and Seconds
+            let days = Math.floor(ms / (1000 * 60 * 60 * 24));
+            let hours = Math.floor((ms % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            let minutes = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+            let seconds = Math.floor((ms % (1000 * 60)) / 1000);
+
+            // Displaying the remaining time
+            output.innerHTML += "<p><b>Remaining Days:</b> " + days.toLocaleString() + "</p>";
+            output.innerHTML += "<p><b>Remaining Hours:</b> " + hours.toLocaleString() + "</p>";
+            output.innerHTML += "<p><b>Remaining Minutes:</b> " + minutes.toLocaleString() + "</p>";
+            output.innerHTML += "<p><b>Remaining Seconds:</b> " + seconds.toLocaleString() + "</p>";
+        };
+
+        button.addEventListener("click", calculateRemainingTime);
+    </script>
+
+</body>
+
+</html>
